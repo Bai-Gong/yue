@@ -70,7 +70,15 @@ fn require_microphone_permission() -> Result<()> {
             unsafe {
                 AVCaptureDevice::requestAccessForMediaType_completionHandler(audio, &callback)
             };
-            receive.recv()?
+            // Leave the workbench usable if the system prompt never receives an answer.
+            receive
+                .recv_timeout(std::time::Duration::from_secs(60))
+                .map_err(|_| {
+                    std::io::Error::new(
+                        std::io::ErrorKind::TimedOut,
+                        "macOS 仍在等候麦克风授权。请处理系统提示，再重新开始录音。",
+                    )
+                })?
         }
         _ => false,
     };

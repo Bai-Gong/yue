@@ -107,7 +107,7 @@ function Slider({ label, value, min, max, step = 1, unit = '', onChange }: Slide
   return (
     <label className="yue-effect-slider">
       <span>{label}<output>{value}{unit && ` ${unit}`}</output></span>
-      <input type="range" min={min} max={max} step={step} value={value}
+      <input type="range" aria-label={label} min={min} max={max} step={step} value={value}
         onChange={(event) => onChange(event.currentTarget.valueAsNumber)} />
     </label>
   )
