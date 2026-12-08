@@ -1,0 +1,473 @@
+.yue-effects {
+  --rack-surface: #252527;
+  --rack-heading: #303033;
+  --rack-section: #27272a;
+  --rack-control: #202023;
+  --rack-hover: #323237;
+  --rack-border: #3e3e42;
+  --rack-muted: #a7a7af;
+  --rack-text: #e1e1e5;
+  --rack-accent: #8bc9e9;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  color: var(--rack-text);
+  font-size: 12px;
+  background: var(--rack-surface);
+}
+
+.yue-effects :where(button, select, input:not([type='range'], [type='checkbox'])) {
+  min-width: 0;
+  min-height: 26px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--rack-control);
+  color: inherit;
+  font: inherit;
+  padding: 3px 6px;
+}
+
+.yue-effects button:not(:disabled):hover,
+.yue-effects select:hover {
+  background-color: var(--rack-hover);
+}
+
+.yue-effects button {
+  cursor: pointer;
+}
+
+.yue-effects button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.yue-effects :where(button, select, input, summary):focus-visible {
+  outline: 1px solid var(--rack-accent);
+  outline-offset: -1px;
+}
+
+.yue-effects input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--rack-accent);
+}
+
+.yue-effects :where(label, button, select, input) {
+  font-size: 11px;
+}
+
+.yue-rack-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 29px;
+  padding: 4px 8px;
+  background: var(--rack-heading);
+  border-bottom: 1px solid var(--rack-border);
+}
+
+.yue-rack-heading h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.yue-rack-heading > span {
+  color: var(--rack-muted);
+  font: 10px var(--fang-font-mono, monospace);
+}
+
+.yue-chain {
+  display: grid;
+  gap: 4px;
+  padding: 8px 8px 9px;
+}
+
+.yue-chain-row {
+  min-height: 32px;
+  display: flex;
+  border: 1px solid var(--rack-border);
+  border-radius: 2px;
+  background: var(--rack-control);
+}
+
+.yue-chain-effect-selected .yue-chain-row {
+  background: #2c3d49;
+  border-color: #4a606d;
+}
+
+.yue-chain button.yue-chain-label {
+  width: 100%;
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  background: transparent;
+  text-align: left;
+  padding: 5px 7px 5px 5px;
+}
+
+.yue-chain-caret {
+  color: var(--rack-muted);
+  font-size: 13px;
+  line-height: 12px;
+}
+
+.yue-chain-label strong {
+  font-size: 11px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.yue-chain-subtitle {
+  color: var(--rack-muted);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 9px var(--fang-font-mono, monospace);
+}
+
+.yue-chain button.yue-chain-toggle {
+  position: relative;
+  flex: 0 0 23px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+.yue-chain-toggle::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 50%;
+  left: 50%;
+  border-radius: 100%;
+  background: #797981;
+  transform: translate(-50%, -50%);
+}
+
+.yue-chain-toggle[aria-pressed='true']::before {
+  background: #80c7b4;
+  box-shadow: 0 0 5px #80c7b457;
+}
+
+.yue-chain-controls {
+  display: grid;
+  gap: 8px;
+  padding: 8px 7px 5px;
+  border: 1px solid var(--rack-border);
+  border-top: 0;
+  background: var(--rack-section);
+}
+
+.yue-reverb-time,
+.yue-preset-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+}
+
+.yue-rack-presets select {
+  flex: 1 0 53%;
+}
+
+.yue-eq-figure {
+  margin: 5px 0 0;
+}
+
+.yue-eq-plot,
+.yue-envelope-plot {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rack-border, #404049);
+  background: #1c1c1f;
+}
+
+.yue-eq-plot {
+  height: clamp(66px, 10vh, 124px);
+}
+
+.yue-eq-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 1px 6px;
+  color: var(--rack-muted);
+  font: 9px var(--fang-font-mono, monospace);
+}
+
+.yue-envelope-plot {
+  height: 70px;
+}
+
+.yue-loudness-body {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+
+.yue-loudness-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  min-height: 53px;
+  padding: 7px 9px;
+  background: var(--rack-control);
+}
+
+.yue-loudness-readout strong {
+  color: var(--rack-accent);
+  font: 500 25px var(--fang-font-mono, monospace);
+  letter-spacing: -0.4px;
+}
+
+.yue-loudness-readout > span {
+  color: var(--rack-muted);
+  font: 10px var(--fang-font-mono, monospace);
+}
+
+.yue-measurements {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+  font-size: 11px;
+}
+
+.yue-measurements :is(dt, dd) {
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rack-border);
+}
+
+.yue-measurements dt {
+  color: var(--rack-muted);
+}
+
+.yue-measurements dd {
+  text-align: right;
+  padding-left: 9px;
+  font: 11px var(--fang-font-mono, monospace);
+}
+
+.yue-loudness-target {
+  display: grid;
+  grid-template-columns: 1fr 54px auto;
+  align-items: center;
+  gap: 5px;
+  color: var(--rack-muted);
+}
+
+.yue-loudness-target input {
+  min-height: 24px;
+  text-align: right;
+  font-family: var(--fang-font-mono, monospace);
+}
+
+.yue-loudness-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+}
+
+.yue-loudness-actions button {
+  min-height: 30px;
+  background: var(--rack-heading);
+  border-color: var(--rack-border);
+}
+
+.yue-level,
+.yue-effect-section {
+  padding: 8px;
+  border-top: 1px solid var(--rack-border);
+}
+
+.yue-level {
+  display: grid;
+  gap: 5px;
+  padding: 2px 0 0;
+  border: 0;
+}
+
+.yue-level-caption,
+.yue-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+
+.yue-meter {
+  position: relative;
+  overflow: hidden;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--rack-control);
+}
+
+.yue-meter-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #65ad96 60%, #c7ae69 89%, #d57565);
+  transition: clip-path 48ms linear;
+}
+
+.yue-meter-peak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #f2eddf;
+}
+
+.yue-meter-scale {
+  color: var(--rack-muted);
+}
+
+.yue-clipping {
+  color: #ff8d76;
+}
+
+.yue-effects summary {
+  cursor: pointer;
+  font-weight: 620;
+}
+
+.yue-effect-section[open] > summary {
+  margin-bottom: 8px;
+}
+
+.yue-effect-section > :where(label, div, button) + :where(label, div, button) {
+  margin-top: 5px;
+}
+
+.yue-effect-slider {
+  display: grid;
+  gap: 3px;
+}
+
+.yue-effect-slider > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.yue-effect-slider output {
+  color: var(--rack-muted);
+  white-space: nowrap;
+  font-family: var(--fang-font-mono, monospace);
+}
+
+.yue-effect-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.yue-effect-row > :where(label, input) {
+  flex: 1 1 auto;
+}
+
+.yue-effect-row > label,
+.yue-spectral-fields > label {
+  display: grid;
+  gap: 3px;
+}
+
+.yue-effect-row > label.yue-preset-label {
+  display: flex;
+}
+
+.yue-effect-row > button {
+  flex: 0 0 auto;
+  align-self: end;
+}
+
+.yue-effect-wrap {
+  flex-wrap: wrap;
+}
+
+.yue-effect-status,
+.yue-spectral p,
+.yue-effect-section p,
+.yue-batch-errors {
+  margin: 5px 0 0;
+  color: var(--rack-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.yue-effect-status {
+  padding: 6px 8px;
+  border-top: 1px solid var(--rack-border);
+}
+
+.yue-envelope,
+.yue-spectral {
+  display: grid;
+  gap: 6px;
+}
+
+.yue-envelope-points {
+  display: grid;
+  gap: 3px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 10rem;
+  overflow: auto;
+}
+
+.yue-envelope-points li {
+  display: flex;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.yue-envelope-points li :first-child {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.yue-spectral-chart {
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  border: 1px solid var(--rack-border);
+  border-radius: 2px;
+  background: var(--rack-control);
+}
+
+.yue-spectral-chart canvas {
+  width: 100%;
+  min-height: 7rem;
+  display: block;
+}
+
+.yue-spectral-selection {
+  position: absolute;
+  pointer-events: none;
+  background: #8bc9e92b;
+  border: 1px solid var(--rack-accent);
+}
+
+.yue-spectral-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.yue-batch-errors {
+  padding-left: 0.9rem;
+}

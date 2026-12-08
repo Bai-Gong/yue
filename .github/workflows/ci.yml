@@ -1,10 +1,4 @@
-# 百工 CI —— develop 分支：日常开发门禁（文档阶段仓库）。
-# 三分支分工：
-#   develop → ci.yml：push 到 develop 或 MR 目标为 develop/qa/main 时做结构检查；
-#   qa      → qa.yml：push 到 qa 时复跑检查；
-#   main    → release.yml：push 到 main 时复跑检查（正式发布随代码落地后启用）。
-
-name: CI 门禁 (develop)
+name: 开发门禁
 
 on:
   push:
@@ -14,16 +8,30 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: yue-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  docs-gate:
-    name: 文档结构检查
-    runs-on: ubuntu-latest
+  audio-workbench:
+    name: 桌面工作台与音频回归
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 结构完整性检查
-        run: |
-          test -f README.md
-          echo "文档阶段仓库：暂无代码门禁，仅确认结构完整。"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+      - run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+      - run: brew install ffmpeg
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked ffmpeg_reads_exports_and_yue_reads_ffmpeg_files -- --ignored
