@@ -131,8 +131,8 @@ pub fn write_adts(output: &mut impl Write, audio: &Audio, bitrate_bps: u32) -> R
             part.len() / channels,
             Some(Timestamp::new(i64::try_from(index * 1024)?, time_base)),
         )?;
-        for (bytes, sample) in frame.data_mut().chunks_exact_mut(4).zip(part) {
-            bytes.copy_from_slice(&sample.to_le_bytes());
+        for (bytes, sample) in frame.data_mut().as_chunks_mut::<4>().0.iter_mut().zip(part) {
+            *bytes = sample.to_le_bytes();
         }
         encoder.feed(&Frame::Audio(frame))?;
         packets += drain_adts(&mut encoder, output)?;
