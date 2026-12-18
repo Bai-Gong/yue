@@ -826,6 +826,13 @@ export function App() {
               <ToolButton label="重做" disabled={!redoAvailable} onClick={() => undo(true)}><Redo2 size={14} /></ToolButton>
               <span className="button-divider" />
               <ToolButton label="缩小时间线" disabled={zoom <= 1} onClick={() => zoomBy(0.5)}><Minus size={14} /></ToolButton>
+              {isWave && <ToolButton label="缩放到选区" disabled={!selection || selection.end <= selection.start}
+                onClick={() => {
+                  if (!selection) return;
+                  const next = Math.max(1, Math.min(64, extent / (selection.end - selection.start)));
+                  setZoom(next);
+                  setOrigin(Math.max(0, (selection.start + selection.end - extent / next) / 2));
+                }}><Search size={14} /></ToolButton>}
               <ToolButton label="显示完整时间线" onClick={() => { setZoom(1); setOrigin(0); }}><Crosshair size={14} /></ToolButton>
               <ToolButton label="放大时间线" disabled={zoom >= 64} onClick={() => zoomBy(2)}><Plus size={14} /></ToolButton>
             </div>
@@ -847,7 +854,7 @@ export function App() {
               <span>结束 <output>{formatTime(selection?.end ?? position)}</output></span>
               <span>长度 <output>{formatTime(selection ? selection.end - selection.start : 0)}</output></span>
             </> : <span>{clip ? `选中 1 个片段 · ${formatTime(clip.length)}` : `序列时长 ${formatTime(duration)}`}</span>}
-            <span>缩放 {zoom}×</span>
+            <span>缩放 {Number(zoom.toFixed(2))}×</span>
           </div>
           {isWave && asset && <div className="wave-overview">
             <Waveform buffer={asset.buffer} start={0} duration={asset.buffer.duration} gain={1.28} />
