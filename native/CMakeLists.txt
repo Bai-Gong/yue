@@ -17,7 +17,7 @@ endif()
 add_library(yue_view STATIC src/waveview.cpp)
 target_link_libraries(yue_view PUBLIC workstation Fang::Quick)
 
-fang_desktop(Yue NAME "百工·乐" ICON ../src-tauri/icons/icon
+fang_desktop(Yue NAME "百工·乐" ICON assets/icon
     SOURCES src/main.cpp QML Main.qml Adjust.qml Inspector.qml Publish.qml LIBRARIES yue_view)
 if(APPLE)
     set_property(TARGET Yue PROPERTY MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/Info.plist.in")
